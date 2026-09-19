@@ -1,3 +1,4 @@
+const db = require("../config/db");
 function getCategoryId(categoryName) {
   const categoryMap = {
     "Gaming Desktops": "desktops",

@@ -1,25 +1,40 @@
 /* ---------- 3. STATE ---------- */
+const API_BASE_URL = "https://waf-test.onrender.com";
+
 async function loadProductsFromAPI() {
   try {
-    const response = await fetch("http://localhost:5000/api/products");
-
-    if (!response.ok) {
-      throw new Error(`HTTP error: ${response.status}`);
-    }
+    const response = await fetch(
+      `${API_BASE_URL}/api/products`
+    );
 
     const result = await response.json();
 
-    if (!result.success) {
-      throw new Error("Failed to load products");
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || "Failed to load products"
+      );
     }
 
     PRODUCTS = result.data;
 
-    console.log("Products loaded from API:", PRODUCTS.length);
+    console.log(
+      `Loaded ${PRODUCTS.length} products from Render API`
+    );
 
-    route();
+    return true;
+
   } catch (error) {
-    console.error("Product API error:", error);
+    console.error(
+      "Failed to load products from API:",
+      error
+    );
+
+    toast(
+      "❌ <b>Could not load products from server.</b>",
+      "hot"
+    );
+
+    return false;
   }
 }
 
@@ -119,7 +134,8 @@ window.addEventListener("DOMContentLoaded", async () => {
   buildNav();
   syncChrome();
 
-  await loadProductsFromAPI();
+ await loadProductsFromAPI();
+route();
 });
 
 /* ---------- 8. HEADER CHROME ---------- */
